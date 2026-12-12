@@ -1,5 +1,0 @@
-# Fictional training log. portal.training.invalid and 192.0.2.44 are reserved examples.
-2026-12-03T15:10:01Z source=192.0.2.44 method=GET path=/robots.txt status=200 bytes=84
-2026-12-03T15:10:22Z source=192.0.2.44 method=GET path=/assets/portal-backup-2026-11-28.zip status=200 bytes=1842
-2026-12-03T15:11:09Z source=192.0.2.44 method=GET path=/admin/export.csv status=403 bytes=212
-2026-12-03T15:12:41Z source=192.0.2.44 method=GET path=/assets/portal-backup-2026-11-28.zip status=200 bytes=1842
