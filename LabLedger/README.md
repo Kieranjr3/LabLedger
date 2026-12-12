@@ -14,13 +14,21 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Start the app with this one command:
+Start the app with the virtual environment's Python:
 
 ```sh
-python -m uvicorn main:app --reload
+./.venv/bin/python -m uvicorn main:app --reload
 ```
 
+If you activate the virtual environment first (`source .venv/bin/activate`), you can use `python -m uvicorn main:app --reload` instead. If startup reports `ModuleNotFoundError: No module named 'pwdlib'`, the command is using a Python environment that does not have the project dependencies. Run `python -m pip install -r requirements.txt` with the virtual environment activated, then start the app with that environment's Python. `pwdlib[argon2]` is already included in `requirements.txt`.
+
 Open <http://127.0.0.1:8000>. The SQLite database is created automatically as `labledger.db` beside the source files on first start. The development server binds to localhost by default.
+
+## Launch from GitHub
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Kieranjr3/LabLedger?quickstart=1&devcontainer_path=LabLedger%2F.devcontainer%2Fdevcontainer.json)
+
+Use the button to create or resume a Codespace. It installs the dependencies, starts the app, and opens port 8000. See [`launch.html`](launch.html) for the launch page. GitHub Pages can host static HTML, but the LabLedger dashboard itself needs its FastAPI server and database.
 
 ## Optional fictional demo data
 

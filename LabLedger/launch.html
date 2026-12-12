@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131e">
+  <meta name="description" content="Launch the LabLedger security lab notebook in GitHub Codespaces.">
+  <title>Launch LabLedger</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #07131e; color: #e8f0f5; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 28px; background: radial-gradient(ellipse at 15% 10%, #103345 0, transparent 38%), #07131e; }
+    main { width: min(100%, 720px); padding: clamp(28px, 7vw, 60px); border: 1px solid #23404e; border-radius: 22px; background: rgba(10, 27, 39, .94); box-shadow: 0 28px 90px #02080d80; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: #f3f8fb; font-size: 1.15rem; font-weight: 750; letter-spacing: -.04em; text-decoration: none; }
+    .mark { display: inline-flex; align-items: end; gap: 3px; width: 25px; height: 24px; }
+    .mark i { display: block; width: 6px; border-radius: 4px; background: #54d3ae; }
+    .mark i:nth-child(1) { height: 12px; opacity: .65; }
+    .mark i:nth-child(2) { height: 19px; opacity: .82; }
+    .mark i:nth-child(3) { height: 24px; }
+    .accent { color: #54d3ae; }
+    .eyebrow { margin: 48px 0 12px; color: #73d9bc; font-size: .75rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 560px; margin: 0; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.02; letter-spacing: -.065em; }
+    .intro { max-width: 560px; margin: 20px 0 30px; color: #a8bdc8; font-size: 1.08rem; line-height: 1.7; }
+    .launch { display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 21px; border-radius: 10px; background: #54d3ae; color: #06231f; font-weight: 800; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+    .launch:hover { transform: translateY(-2px); background: #76e5c5; }
+    .launch:focus-visible, a:focus-visible { outline: 3px solid #b4f4df; outline-offset: 4px; }
+    h2 { margin: 38px 0 12px; font-size: 1rem; }
+    ol { margin: 0; padding-left: 22px; color: #bed0d9; line-height: 1.8; }
+    code { color: #b8f2df; font-size: .92em; }
+    pre { overflow-x: auto; margin: 16px 0 0; padding: 18px; border: 1px solid #23404e; border-radius: 12px; background: #06111a; color: #c8eee0; line-height: 1.7; }
+    .note { margin: 22px 0 0; padding: 14px 16px; border-left: 3px solid #54d3ae; background: #102833; color: #b4c9d3; font-size: .92rem; line-height: 1.6; }
+    footer { margin-top: 32px; color: #829ba8; font-size: .85rem; }
+    footer a { color: #89e4c7; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="https://github.com/Kieranjr3/LabLedger" aria-label="LabLedger on GitHub">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Lab<span class="accent">Ledger</span></span>
+    </a>
+    <p class="eyebrow">Your security workspace</p>
+    <h1>Bring your lab notes into focus.</h1>
+    <p class="intro">Launch LabLedger in GitHub Codespaces and open the private dashboard for findings from your own authorized labs and CTFs.</p>
+    <a class="launch" href="https://codespaces.new/Kieranjr3/LabLedger?quickstart=1&amp;devcontainer_path=LabLedger%2F.devcontainer%2Fdevcontainer.json">
+      Open in GitHub Codespaces <span aria-hidden="true">→</span>
+    </a>
+
+    <h2>What happens next</h2>
+    <ol>
+      <li>GitHub prepares the Python environment and installs the app dependencies.</li>
+      <li>Codespaces starts LabLedger and opens its forwarded port in your browser.</li>
+    </ol>
+    <p class="note">If the app does not open automatically, run these commands in the Codespaces terminal:</p>
+    <pre><code>cd LabLedger
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload</code></pre>
+    <p class="note">LabLedger needs its FastAPI server. GitHub Pages can serve this launch page, but cannot run the dashboard backend.</p>
+    <footer>Read the <a href="https://github.com/Kieranjr3/LabLedger/blob/main/LabLedger/README.md">project setup notes</a>.</footer>
+  </main>
+</body>
+</html>
