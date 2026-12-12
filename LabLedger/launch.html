@@ -53,8 +53,7 @@
       <li>Codespaces starts LabLedger and opens its forwarded port in your browser.</li>
     </ol>
     <p class="note">If the app does not open automatically, run these commands in the Codespaces terminal:</p>
-    <pre><code>cd LabLedger
-python3 -m venv .venv
+    <pre><code>python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload</code></pre>

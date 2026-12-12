@@ -1,8 +1,8 @@
 {
   "name": "LabLedger",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
-  "postCreateCommand": "cd LabLedger && python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
-  "postStartCommand": "cd LabLedger && (nohup .venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload > /tmp/labledger-uvicorn.log 2>&1 < /dev/null &)",
+  "postCreateCommand": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
+  "postStartCommand": "nohup .venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload > /tmp/labledger-uvicorn.log 2>&1 < /dev/null &",
   "forwardPorts": [8000],
   "portsAttributes": {
     "8000": {
